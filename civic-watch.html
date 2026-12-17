@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap bar">
 <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
@@ -30,6 +30,25 @@
 </div></header>
 
 <div class="page-head"><div class="wrap"><h1>Civic Watch</h1><p>Local government money decisions, as the public records report them.</p></div></div>
+
+<nav class="jump" aria-labelledby="jump-h"><div class="wrap">
+<p class="jump-h" id="jump-h">Jump to</p>
+<ul class="jump-months">
+<li class="jm"><a href="#m-2026-12">December 2026 <span class="cnt">(11)</span></a>
+<ul>
+<li data-body="mps"><a href="#mps-2026-12">Mesa Public Schools Governing Board <span class="cnt">(1)</span></a></li>
+<li data-body="bos"><a href="#bos-2026-12">Maricopa County Board of Supervisors <span class="cnt">(6)</span></a></li>
+<li data-body="mesa"><a href="#mesa-2026-12">Mesa City Council <span class="cnt">(4)</span></a></li>
+</ul></li>
+</ul>
+<div class="filters" role="group" aria-labelledby="filter-h" hidden>
+<p class="jump-h" id="filter-h">Show</p><ul>
+<li><button type="button" data-filter="all" aria-pressed="true">All</button></li>
+<li><button type="button" data-filter="mesa" aria-pressed="false">Mesa Council</button></li>
+<li><button type="button" data-filter="bos" aria-pressed="false">County Board</button></li>
+<li><button type="button" data-filter="mps" aria-pressed="false">Mesa Schools</button></li>
+</ul></div>
+</div></nav>
 <main id="main"><div class="wrap">
 <section aria-labelledby="about-watch" class="prose">
 <h2 id="about-watch">About this page</h2>
@@ -40,11 +59,17 @@
 <section aria-labelledby="dispatches">
 <h2 id="dispatches">Dispatches</h2>
 
-<h3 class="body-h" id="mps">Mesa Public Schools Governing Board</h3>
+<section class="month" aria-labelledby="m-2026-12">
+<h3 class="month-h" id="m-2026-12"><time datetime="2026-12">December 2026</time> <span class="cnt">(11)</span></h3>
+
+<section class="body-sec" aria-labelledby="mps-2026-12" data-body="mps">
+<h4 class="body-h" id="mps-2026-12">Mesa Public Schools Governing Board</h4>
 <ol class="dispatches">
-<li class="dispatch" aria-labelledby="d-mps-11d">
+<li class="dispatch" id="d-mps-11d" data-body="mps">
+<details class="dsp">
+<summary><h5>Electrical Contractor Services contract increase</h5><span class="sumline"><span>Item 11-D (consent), contract 22-48MB</span> · <span>Increase of $500,000, from $750,000 to $1,250,000 not to exceed</span> · <span class="st">On the agenda; result not yet posted</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-10">Thursday, December 10, 2026</time> · Regular meeting, 6:00 PM</p>
-<h4 id="d-mps-11d">Electrical Contractor Services contract increase</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Mesa Public Schools Governing Board</dd></div>
 <div><dt>Item</dt><dd>11-D (consent), contract 22-48MB</dd></div>
@@ -53,14 +78,21 @@
 </dl>
 <p>The consent agenda recommended “increasing the Electrical Contractor Services contract by $500,000 to provide the contracting capacity needed to support electrical projects.” The agenda lists the authority as not to exceed $1,250,000, with primary funding from District Additional Assistance. As of December 17, 2026, no minutes or recording of the December 10 meeting had been posted, so the result is not yet confirmed in an official record.</p>
 <p class="src">Source: <a href="https://public.govinity.com/portal/mpsaz/meetings/1872" rel="noopener">Mesa Public Schools meeting agenda, December 10, 2026</a></p>
+<p class="permalink"><a href="#d-mps-11d">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 </ol>
+</section>
 
-<h3 class="body-h" id="bos">Maricopa County Board of Supervisors</h3>
+<section class="body-sec" aria-labelledby="bos-2026-12" data-body="bos">
+<h4 class="body-h" id="bos-2026-12">Maricopa County Board of Supervisors</h4>
 <ol class="dispatches">
-<li class="dispatch" aria-labelledby="d-bos-89">
+<li class="dispatch" id="d-bos-89" data-body="bos">
+<details class="dsp">
+<summary><h5>Eviction prevention pilot program contract with HOM, Incorporated</h5><span class="sumline"><span>Item 89 (consent), PH 270050, C-86-27-036-X-00</span> · <span>Not to exceed $800,000, from Opioid Settlement Funds</span> · <span class="st">Approved on consent, 5-0</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM</p>
-<h4 id="d-bos-89">Eviction prevention pilot program contract with HOM, Incorporated</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>89 (consent), PH 270050, C-86-27-036-X-00</dd></div>
@@ -69,11 +101,16 @@
 </dl>
 <p>The agenda lists this as a competition impracticable contract with HOM, Incorporated, through the Department of Public Health, for an “Eviction Prevention Pilot Program for Maricopa County Residents in Opioid Addiction Recovery.” The term runs from January 1, 2027, through June 30, 2027, “with a total budget not to exceed $800,000, to be paid on a cost-reimbursement basis using Opioid Settlement Funds (OSF).” The program is to provide one-time rental assistance of up to $2,500 per household. The official Summary of Action records that consent items 22 through 109 were approved 5-0, on a motion by Supervisor Thomas Galvin, seconded by Supervisor Steve Gallardo.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-89">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-bos-22">
+<li class="dispatch" id="d-bos-22" data-body="bos">
+<details class="dsp">
+<summary><h5>Ten-year contract renewal with ESRI Canada Limited</h5><span class="sumline"><span>Item 22 (consent), C-73-17-017-7-03</span> · <span>$27,004,060.30</span> · <span class="st">Approved on consent, 5-0</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM</p>
-<h4 id="d-bos-22">Ten-year contract renewal with ESRI Canada Limited</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>22 (consent), C-73-17-017-7-03</dd></div>
@@ -82,11 +119,16 @@
 </dl>
 <p>The agenda asks the Board to “Approve a ten year contract renewal with ESRI Canada Limited (13129-1-RFP) in the amount of $27,004,060.30 for the Assessment Analyst GAMA (AA-GAMA) Subscription and Azure Cloud Hosting costs through December 31, 2036.” It describes the system as the property assessment platform that holds the inventory of two million parcels and accounts in Maricopa County, and authorizes budget increases each fiscal year in line with the contract’s pricing terms. The item was approved with consent items 22 through 109, 5-0.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-22">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-bos-68">
+<li class="dispatch" id="d-bos-68" data-body="bos">
+<details class="dsp">
+<summary><h5>Developer agreement extension for a Surprise housing project</h5><span class="sumline"><span>Item 68 (consent), C-22-24-076-X-04</span> · <span>No new funding stated; prior funding of $16,723,321</span> · <span class="st">Approved on consent, 5-0</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM</p>
-<h4 id="d-bos-68">Developer agreement extension for a Surprise housing project</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>68 (consent), C-22-24-076-X-04</dd></div>
@@ -95,11 +137,16 @@
 </dl>
 <p>Amendment No. 4 to the developer agreement with NAC EL Mirage Housing, LLC, administered by the Human Services Department, extends the agreement’s term “from December 31, 2026, through December 31, 2028.” The agreement funds a 45-unit multifamily rental community “located at approximately 16102 N. El Mirage Rd, Surprise, AZ 85335,” with onsite supportive services. The agenda states the County provided total funding of $16,723,321 under the agreement, from federal HOME-ARP and ARPA funds. The item was approved with consent items 22 through 109, 5-0.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-68">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-bos-111">
+<li class="dispatch" id="d-bos-111" data-body="bos">
+<details class="dsp">
+<summary><h5>Independent review of the County Treasurer information system</h5><span class="sumline"><span>Item 111 (addendum), C-41-27-004-X-00</span> · <span>$135,000, moved from General Fund Unreserved Contingency</span> · <span class="st">Approved, 5-0</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM, addendum</p>
-<h4 id="d-bos-111">Independent review of the County Treasurer information system</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>111 (addendum), C-41-27-004-X-00</dd></div>
@@ -108,11 +155,16 @@
 </dl>
 <p>Added to the final agenda after the earlier version was posted, this item has the Board retain “an independent third-party independent verification and validation (IV&amp;V) firm to assess the Treasurer’s Office MCTIS application.” It moves $135,000 to the Enterprise Technology budget and decreases the General Fund “Unreserved Contingency” line by the same amount. The agenda notes the matter was heard in executive session on December 7, 2026. The Summary of Action records approval 5-0, on a motion by Supervisor Galvin, seconded by Supervisor Gallardo.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-111">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-bos-115">
+<li class="dispatch" id="d-bos-115" data-body="bos">
+<details class="dsp">
+<summary><h5>Budget transfer for the Recorder’s information technology system</h5><span class="sumline"><span>Item 115 (addendum), C-36-27-002-X-00</span> · <span>$869,361, from General Fund Unreserved Contingency</span> · <span class="st">Approved, 4-1 (Supervisor Gallardo voting no)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM, addendum</p>
-<h4 id="d-bos-115">Budget transfer for the Recorder’s information technology system</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>115 (addendum), C-36-27-002-X-00</dd></div>
@@ -121,11 +173,16 @@
 </dl>
 <p>This addendum item asks the Board to “Approve the budget change required to implement the settlement terms” of orders in <cite>Heap v. Galvin et al.</cite> It approves “an additional fund transfer of $869,361 from the General Fund (100) to the Technology Capital Improvement Fund (460)” and increases the Recorder IT System budget by that amount. The Summary of Action records approval 4-1, on a motion by Supervisor Galvin, seconded by Supervisor Stewart, with Supervisor Gallardo voting no.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-115">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-bos-117">
+<li class="dispatch" id="d-bos-117" data-body="bos">
+<details class="dsp">
+<summary><h5>Competition impracticable contract for Sheriff’s Office investigations</h5><span class="sumline"><span>Item 117 (addendum), C-50-27-048-X-00</span> · <span>$165,000 over three years</span> · <span class="st">Approved, 4-1 (Supervisor Gallardo voting no)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-09">Wednesday, December 9, 2026</time> · Formal meeting, 9:30 AM, addendum</p>
-<h4 id="d-bos-117">Competition impracticable contract for Sheriff’s Office investigations</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Maricopa County Board of Supervisors</dd></div>
 <div><dt>Item</dt><dd>117 (addendum), C-50-27-048-X-00</dd></div>
@@ -134,14 +191,21 @@
 </dl>
 <p>The agenda asks the Board to approve “a competition impracticable (CI) contract” in the amount of $165,000 “for continued support to Maricopa County Sheriff's Office (MCSO) for conducting investigations and review of employee misconduct investigation and determining appropriate disciplinary action.” The contract term is three years, from January 1, 2027, through December 31, 2029. The agenda notes the matter was heard in executive session on December 7, 2026. The Summary of Action records approval 4-1, on a motion by Supervisor Galvin, seconded by Supervisor Stewart, with Supervisor Gallardo voting no.</p>
 <p class="src">Source: <a href="https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4747_Summary_12_9_2026_9_30_00_AM.pdf?documentType=3&amp;meetingId=4747" rel="noopener">Board of Supervisors Summary of Action, December 9, 2026</a></p>
+<p class="permalink"><a href="#d-bos-117">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 </ol>
+</section>
 
-<h3 class="body-h" id="mesa">Mesa City Council</h3>
+<section class="body-sec" aria-labelledby="mesa-2026-12" data-body="mesa">
+<h4 class="body-h" id="mesa-2026-12">Mesa City Council</h4>
 <ol class="dispatches">
-<li class="dispatch" aria-labelledby="d-mesa-8a">
+<li class="dispatch" id="d-mesa-8a" data-body="mesa">
+<details class="dsp">
+<summary><h5>Falcon Field Airport fees and charges</h5><span class="sumline"><span>Item 8-a, Resolution No. 12615</span> · <span>Not stated in the agenda title</span> · <span class="st">Approved unanimously (Vice Mayor absent)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-08">Tuesday, December 8, 2026</time> · Regular meeting, 5:45 PM</p>
-<h4 id="d-mesa-8a">Falcon Field Airport fees and charges</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Mesa City Council</dd></div>
 <div><dt>Item</dt><dd>8-a, Resolution No. 12615</dd></div>
@@ -150,11 +214,16 @@
 </dl>
 <p>The agenda lists this item as “Modifying fees and charges for Falcon Field Airport. (Citywide) Resolution No. 12615.” In the City’s meeting video, the motion to approve item 8A “passes unanimously with the vice mayor absent.” As of December 17, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video.</p>
 <p class="src">Source: <a href="https://www.youtube.com/watch?v=lFxW4gW7HZ4&amp;t=3953s" rel="noopener">City of Mesa meeting video, December 8, 2026 (item 8-a)</a></p>
+<p class="permalink"><a href="#d-mesa-8a">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-mesa-8b">
+<li class="dispatch" id="d-mesa-8b" data-body="mesa">
+<details class="dsp">
+<summary><h5>Lease with option to purchase at 1415 South Westwood</h5><span class="sumline"><span>Item 8-b, file 26-0978, Resolution No. 12616</span> · <span>None stated</span> · <span class="st">Approved unanimously (Vice Mayor absent)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-08">Tuesday, December 8, 2026</time> · Regular meeting, 5:45 PM</p>
-<h4 id="d-mesa-8b">Lease with option to purchase at 1415 South Westwood</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Mesa City Council</dd></div>
 <div><dt>Item</dt><dd>8-b, file 26-0978, Resolution No. 12616</dd></div>
@@ -163,11 +232,16 @@
 </dl>
 <p>The item approves a new lease of City-owned property at 1415 South Westwood “that includes an option to purchase and authorizes the City to sell a portion of such real property.” The agenda states that the portion used as a retention basin will not be sold. In the City’s meeting video, the motion to approve item 8B “passes unanimously with Vice Mayor absent.”</p>
 <p class="src">Sources: <a href="https://mesa.legistar.com/LegislationDetail.aspx?GUID=12A14403-517E-4310-A18E-1EEF4AFB5F93&amp;ID=8335416&amp;Options=&amp;Search=" rel="noopener">City of Mesa legislation record, 26-0978</a> · <a href="https://www.youtube.com/watch?v=lFxW4gW7HZ4&amp;t=3990s" rel="noopener">City of Mesa meeting video (item 8-b)</a></p>
+<p class="permalink"><a href="#d-mesa-8b">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-mesa-9">
+<li class="dispatch" id="d-mesa-9" data-body="mesa">
+<details class="dsp">
+<summary><h5>Utility rate and fee ordinances</h5><span class="sumline"><span>Item 9-a to 9-h, Ordinance Nos. 6048 and 6050–6056</span> · <span>Not stated in the agenda titles</span> · <span class="st">Approved, 5-1 (Councilmember Taylor voting no; Vice Mayor absent)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-08">Tuesday, December 8, 2026</time> · Regular meeting, 5:45 PM</p>
-<h4 id="d-mesa-9">Utility rate and fee ordinances</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Mesa City Council</dd></div>
 <div><dt>Item</dt><dd>9-a to 9-h, Ordinance Nos. 6048 and 6050–6056</dd></div>
@@ -176,11 +250,16 @@
 </dl>
 <p>Eight ordinances adopt or modify schedules of terms, rates, fees and charges for City utility services, including electric, natural gas, wastewater, solid waste and water. The water ordinance is described as “not including an additional tier for non-residential excess water usage.” The ordinances were bundled into one vote. In the City’s meeting video, the result was first announced as unanimous; Councilmember Taylor then asked that her vote be noted as no. As of December 17, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video.</p>
 <p class="src">Source: <a href="https://www.youtube.com/watch?v=lFxW4gW7HZ4&amp;t=5894s" rel="noopener">City of Mesa meeting video, December 8, 2026 (items 9-a to 9-h)</a></p>
+<p class="permalink"><a href="#d-mesa-9">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 
-<li class="dispatch" aria-labelledby="d-mesa-consent">
+<li class="dispatch" id="d-mesa-consent" data-body="mesa">
+<details class="dsp">
+<summary><h5>Consent agenda contracts and agreements</h5><span class="sumline"><span>Item Consent agenda, including 5-a, 5-b, 5-d, 5-e, 5-f, 5-g, 5-h and 6-f</span> · <span>See the items listed below</span> · <span class="st">Approved as a group (Vice Mayor absent)</span></span></summary>
+<div class="dsp-body">
 <p class="dateline"><time datetime="2026-12-08">Tuesday, December 8, 2026</time> · Regular meeting, 5:45 PM</p>
-<h4 id="d-mesa-consent">Consent agenda contracts and agreements</h4>
 <dl class="facts">
 <div><dt>Decided by</dt><dd>Mesa City Council</dd></div>
 <div><dt>Item</dt><dd>Consent agenda, including 5-a, 5-b, 5-d, 5-e, 5-f, 5-g, 5-h and 6-f</dd></div>
@@ -199,8 +278,13 @@
 <li><strong>6-f, Benedictine University lease amendment (Resolution No. 12614):</strong> a fifth amendment to the lease agreement with option to purchase for City-owned property at 225 East Main Street, covering responsibilities for the design and build-out of about 9,000 square feet for nursing programs. No amount is stated.</li>
 </ul>
 <p class="src">Source: <a href="https://www.youtube.com/watch?v=lFxW4gW7HZ4&amp;t=748s" rel="noopener">City of Mesa meeting video, December 8, 2026 (consent agenda)</a></p>
+<p class="permalink"><a href="#d-mesa-consent">Link to this dispatch</a></p>
+</div>
+</details>
 </li>
 </ol>
+</section>
+</section>
 </section>
 
 <p class="note" style="margin-top:2rem">This page is an information resource built from public records. It is not legal advice. Records can be corrected or superseded after publication, so always check the linked source.</p>
@@ -209,5 +293,7 @@
 <p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
 <p>Mesa, Arizona · Founded by D.A. Williams</p>
 </div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
 </body>
 </html>
