@@ -41,3 +41,27 @@ In text fields, write `&` as `&amp;` and `<` as `&lt;`. Typographic quotes are p
 6. Do not name staff or private individuals. Elected officials and public bodies are fine.
 7. Do not publish anything marked Question, unverified or draft as fact. If a result is not posted, say so.
 8. Keep existing wording when correcting an entry unless the correction requires a change.
+
+## Errors and Questions page
+
+`errors-and-questions.html` is a separate top-nav page, listed right after Civic Watch in the main navigation of every page and in `sitemap.xml`. It is written by hand, in the same newspaper style as the other pages (same header, nav, footer and back-to-top button). Its entries reuse the Civic Watch dispatch markup (`ol.dispatches` > `li.dispatch` > `details.dsp`), with stable anchors such as `#eq-2187-reply`.
+
+It holds three kinds of entry, kept apart from Civic Watch's verified-record dispatches:
+
+- clerical errors in official responses, such as a wrong date in a records reply;
+- public-records items that are still pending or were not supplied;
+- open questions that the posted public records do not answer.
+
+Rules for this page:
+
+1. Keep Civic Watch to verified public-record dispatches. Put errors, pending items and open questions here instead.
+2. Label each entry by type (for example "Clerical error and pending records" or "Open question") and state its status.
+3. Quote official responses and records where possible, and link the official records that show the error or leave the question open. If a quoted response is not posted online, say so.
+4. Use neutral, factual wording. Do not speculate about motives, and do not name staff or private individuals.
+5. Records-request numbers may appear on this page when the entry is about that request. Civic Watch content rule 5 still applies to `civic-watch.html`.
+6. When the records answer an entry, update its status or remove it, and add any confirmed facts to Civic Watch as a dispatch.
+7. Link entries to the related Civic Watch dispatches where there are any.
+
+## Navigation
+
+The main nav is repeated by hand on every page. `civic-watch.html` takes its nav from the `page.header` template in `data/civic-watch.json`, so a nav change must be made there as well, and then `civic-watch.html` rebuilt. After changing the nav, check that it wraps cleanly at desktop and phone widths (320px and 390px) and that no line starts with a stray separator.

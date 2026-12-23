@@ -20,12 +20,40 @@
   "recent_months_shown": 3,
   "page": {
     "head": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Civic Watch | Desert Sunlight Project</title>\n<meta name=\"description\" content=\"A public-records watch of money decisions by the Mesa City Council, the Maricopa County Board of Supervisors and the Mesa Public Schools Governing Board, with links to the official records.\">\n<link rel=\"canonical\" href=\"https://desertsunlightproject.org/civic-watch.html\">\n<meta name=\"theme-color\" content=\"#1f1d3d\">\n<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Desert Sunlight Project\">\n<meta property=\"og:title\" content=\"Civic Watch | Desert Sunlight Project\">\n<meta property=\"og:description\" content=\"A public-records watch of money decisions by the Mesa City Council, the Maricopa County Board of Supervisors and the Mesa Public Schools Governing Board, with links to the official records.\">\n<meta property=\"og:url\" content=\"https://desertsunlightproject.org/civic-watch.html\">\n<meta property=\"og:image\" content=\"https://desertsunlightproject.org/img/og.jpg\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"A desert sun rising behind a mesa and saguaros, with the words Desert Sunlight Project\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<link rel=\"stylesheet\" href=\"/site.css\">\n</head>",
-    "header": "<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"site\"><div class=\"wrap bar\">\n<a class=\"brand\" href=\"/\"><img src=\"/favicon.svg\" alt=\"\" width=\"34\" height=\"34\">Desert Sunlight Project</a>\n<nav aria-label=\"Main\"><ul><li><a href=\"/\">Home</a></li><li><a href=\"/about.html\">About</a></li><li><a href=\"/tools.html\">Tools</a></li><li><a href=\"/civic-watch.html\" aria-current=\"page\">Civic Watch</a></li><li><a href=\"/support.html\">Support</a></li><li><a href=\"/contact.html\">Contact</a></li></ul></nav>\n</div></header>",
+    "header": "<body id=\"top\">\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"site\"><div class=\"wrap bar\">\n<a class=\"brand\" href=\"/\"><img src=\"/favicon.svg\" alt=\"\" width=\"34\" height=\"34\">Desert Sunlight Project</a>\n<nav aria-label=\"Main\"><ul><li><a href=\"/\">Home</a></li><li><a href=\"/about.html\">About</a></li><li><a href=\"/tools.html\">Tools</a></li><li><a href=\"/civic-watch.html\" aria-current=\"page\">Civic Watch</a></li><li><a href=\"/errors-and-questions.html\">Errors and Questions</a></li><li><a href=\"/support.html\">Support</a></li><li><a href=\"/contact.html\">Contact</a></li></ul></nav>\n</div></header>",
     "page_head": "<div class=\"page-head\"><div class=\"wrap\"><h1>Civic Watch</h1><p>Local government money decisions, as the public records report them.</p></div></div>",
     "intro": "<section aria-labelledby=\"about-watch\" class=\"prose\">\n<h2 id=\"about-watch\">About this page</h2>\n<p class=\"lead\">Civic Watch follows how local governments in the Mesa area decide to spend and collect public money. It covers the Mesa City Council, the Maricopa County Board of Supervisors and the Mesa Public Schools Governing Board.</p>\n<p>Each dispatch below is drawn from a public record, such as a meeting agenda, an official summary of action or the City’s own meeting video, and links to that record. Items are listed in date order, newest first. Where a result has not been posted in an official record, the dispatch says so. Summaries describe what the records say and do not offer an opinion on the decisions.</p>\n</section>",
     "footer": "<p class=\"note\" style=\"margin-top:2rem\">This page is an information resource built from public records. It is not legal advice. Records can be corrected or superseded after publication, so always check the linked source.</p>\n</div></main>\n<footer class=\"site\"><div class=\"wrap row\">\n<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>\n<p>Mesa, Arizona · Founded by D.A. Williams</p>\n</div></footer>\n<a class=\"to-top\" href=\"#top\" aria-label=\"Back to top\" title=\"Back to top\"><span class=\"arw\" aria-hidden=\"true\">&#8593;</span><span class=\"lbl\">Back to top</span></a>\n<script src=\"/site.js\" defer></script>\n</body>\n</html>"
   },
   "dispatches": [
+    {
+      "id": "d-bos-4822-3",
+      "date": "2026-12-22",
+      "date_display": "Tuesday, December 22, 2026",
+      "month": "2026-12",
+      "body": "bos",
+      "meeting": "Special meeting, 9:30 AM",
+      "decided_by": "Maricopa County Board of Supervisors",
+      "title": "Second Amendment to the Security Building purchase and sale agreement",
+      "item": "3, C-78-25-023-X-02",
+      "amount": "$14,000,000 purchase price, unchanged",
+      "status": "Approved, 4-0 (Supervisor Gallardo absent)",
+      "summary_paragraphs": [
+        "The agenda asks the Board to approve the Second Amendment to the Purchase and Sale Agreement and Escrow Instructions between Maricopa County and the Industrial Development Authority of the City of Phoenix for the sale of County-owned real property at 222 and 234 North Central Avenue, Phoenix, “otherwise known as the Security Building.” It states that the Second Amendment “extends the Closing Date from December 17, 2026 to March 17, 2027, and provides for payment by the Buyer at Closing of $100,000 per 30-day period beginning December 17, 2026, for maintenance costs as well as reimbursement of qualifying major repair costs incurred by the County from December 17, 2026 through the Closing Date in an amount not to exceed $300,000.” It adds that “The previously established purchase price of $14,000,000 remains unchanged,” and notes the item was heard in executive session on December 7, 2026.",
+        "The official Summary of Action records approval 4-0, on a motion by Supervisor Debbie Lesko, seconded by Supervisor Mark Stewart. The ayes were Supervisors Mark Stewart, Thomas Galvin, Debbie Lesko and Kate Brophy McGee; Supervisor Steve Gallardo was absent."
+      ],
+      "sources_label": "Sources",
+      "sources": [
+        {
+          "label": "Board of Supervisors Special Meeting agenda, December 22, 2026",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Special_4822_Agenda_12_22_2026_9_30_00_AM.pdf?documentType=1&meetingId=4822"
+        },
+        {
+          "label": "Board of Supervisors Special Meeting Summary of Action, December 22, 2026",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Special_4822_Summary_12_22_2026_9_30_00_AM.pdf?documentType=3&meetingId=4822"
+        }
+      ]
+    },
     {
       "id": "d-mps-11d",
       "date": "2026-12-10",
@@ -39,7 +67,7 @@
       "amount": "Increase of $500,000, from $750,000 to $1,250,000 not to exceed",
       "status": "On the agenda; result not yet posted",
       "summary_paragraphs": [
-        "The consent agenda recommended “increasing the Electrical Contractor Services contract by $500,000 to provide the contracting capacity needed to support electrical projects.” The agenda lists the authority as not to exceed $1,250,000, with primary funding from District Additional Assistance. As of December 17, 2026, no minutes or recording of the December 10 meeting had been posted, so the result is not yet confirmed in an official record."
+        "The consent agenda recommended “increasing the Electrical Contractor Services contract by $500,000 to provide the contracting capacity needed to support electrical projects.” The agenda lists the authority as not to exceed $1,250,000, with primary funding from District Additional Assistance. As of December 23, 2026, no minutes or recording of the December 10 meeting had been posted, so the result is not yet confirmed in an official record."
       ],
       "sources_label": "Source",
       "sources": [
@@ -200,7 +228,7 @@
       "amount": "Not stated in the agenda title",
       "status": "Approved unanimously (Vice Mayor absent)",
       "summary_paragraphs": [
-        "The agenda lists this item as “Modifying fees and charges for Falcon Field Airport. (Citywide) Resolution No. 12615.” In the City’s meeting video, the motion to approve item 8A “passes unanimously with the vice mayor absent.” As of December 17, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video."
+        "The agenda lists this item as “Modifying fees and charges for Falcon Field Airport. (Citywide) Resolution No. 12615.” In the City’s meeting video, the motion to approve item 8A “passes unanimously with the vice mayor absent.” As of December 23, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video."
       ],
       "sources_label": "Source",
       "sources": [
@@ -250,7 +278,7 @@
       "amount": "Not stated in the agenda titles",
       "status": "Approved, 5-1 (Councilmember Taylor voting no; Vice Mayor absent)",
       "summary_paragraphs": [
-        "Eight ordinances adopt or modify schedules of terms, rates, fees and charges for City utility services, including electric, natural gas, wastewater, solid waste and water. The water ordinance is described as “not including an additional tier for non-residential excess water usage.” The ordinances were bundled into one vote. In the City’s meeting video, the result was first announced as unanimous; Councilmember Taylor then asked that her vote be noted as no. As of December 17, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video."
+        "Eight ordinances adopt or modify schedules of terms, rates, fees and charges for City utility services, including electric, natural gas, wastewater, solid waste and water. The water ordinance is described as “not including an additional tier for non-residential excess water usage.” The ordinances were bundled into one vote. In the City’s meeting video, the result was first announced as unanimous; Councilmember Taylor then asked that her vote be noted as no. As of December 23, 2026, written minutes had not yet been posted as final; the vote is taken from the City’s meeting video."
       ],
       "sources_label": "Source",
       "sources": [
@@ -291,6 +319,124 @@
         "<strong>5-g, Falcon Field landing fee collection contract (file 26-1007):</strong> a two-year term contract, with renewal options up to eight years, with Vector Airport Systems, LLC to administer and collect aircraft landing fees. The record states that “Vector Airport Systems, LLC will retain 12% of all collected fees” and remit the rest. <a href=\"https://mesa.legistar.com/LegislationDetail.aspx?GUID=AA6F55D5-9D41-4368-9EFA-CEC5FA2FBC02&amp;ID=8326549&amp;Options=&amp;Search=\" rel=\"noopener\">Legislation record</a>",
         "<strong>5-h, Rittenhouse Relief Sewer project:</strong> guaranteed maximum price No. 1 of 2 with Achen-Gardner Construction, “in the amount of $2,277,227.87 (GMP No. 1), and authorizing a change order allowance in the amount of $113,861.39 (5%),” for a total of $2,391,089.26.",
         "<strong>6-f, Benedictine University lease amendment (Resolution No. 12614):</strong> a fifth amendment to the lease agreement with option to purchase for City-owned property at 225 East Main Street, covering responsibilities for the design and build-out of about 9,000 square feet for nursing programs. No amount is stated."
+      ]
+    },
+    {
+      "id": "d-bos-4420-26",
+      "date": "2024-10-23",
+      "date_display": "Wednesday, October 23, 2024",
+      "month": "2024-10",
+      "body": "bos",
+      "meeting": "Formal meeting, 9:30 AM",
+      "decided_by": "Maricopa County Board of Supervisors",
+      "title": "Community Solutions Funding for the Arizona Holocaust Education Center",
+      "item": "26, C-06-25-150-X-00",
+      "amount": "$2,000,000",
+      "status": "Approved, 5-0",
+      "summary_paragraphs": [
+        "The agenda asks the Board to “Authorize the Community Solutions Funding Proposal request for the Arizona Holocaust Education Center in the amount of $2,000,000 with an expected start date of October 31, 2024.” Under A.R.S. 42-17106(B), it adjusts the FY 2025 budget by decreasing the Non Departmental (D470) General Fund (100) line “Community Solutions Funding” (4711) by $2,000,000 and increasing the line “D2 – Community Solutions Funding” (4762) by $2,000,000, and states that these actions “will have a net zero impact on the County-wide budget.” The agenda text ends with the file number C-06-25-150-X-00.",
+        "The attached Community Solutions Funding Proposal lists Supervisor Thomas Galvin as the sponsoring Board member and Parks &amp; Recreation as the administering authority, and states that the contract “will provide $2,000,000 to subsidize the cost of admission for 120,000 public school students in Maricopa County.” The attached financial impact form shows the $2,000,000 moved from line 4711 to line 4762. The Summary of Action records approval 5-0, on a motion by Supervisor Thomas Galvin, seconded by Supervisor Clint Hickman, with ayes from Supervisors Jack Sellers, Thomas Galvin, Bill Gates, Clint Hickman and Steve Gallardo.",
+        "The same meeting also approved item 27, a $2,000,000 agreement with the Arizona Jewish Historical Society for the same center, filed as C-06-25-154-X-00, and item 67, a revision of the Community Solutions Funding Policy (A1125)."
+      ],
+      "sources_label": "Sources",
+      "sources": [
+        {
+          "label": "Board of Supervisors meeting page, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Meetings/ViewMeeting?id=4420&doctype=1"
+        },
+        {
+          "label": "Summary of Action, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4420_Summary_10_23_2024_9_30_00_AM.pdf?documentType=3&meetingId=4420"
+        },
+        {
+          "label": "Minutes, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4420_Minutes_10_23_2024_9_30_00_AM.pdf?documentType=2&meetingId=4420"
+        },
+        {
+          "label": "Item 26 attachment: Community Solutions Funding Proposal",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/CSF%20PROPOSAL%20HOLOCAUST%20CENTER.DOCX.pdf?documentType=1&meetingId=4420&itemId=248515&publishId=124665&isSection=False&isAttachment=True"
+        },
+        {
+          "label": "Item 26 attachment: Financial impact form",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/ARIZONA%20HOLOCAUST%20EDUCATION%20CENTER%20-%20FIN%20IMPACT%20FORM.XLSX.pdf?documentType=1&meetingId=4420&itemId=248515&publishId=124664&isSection=False&isAttachment=True"
+        }
+      ]
+    },
+    {
+      "id": "d-bos-4420-27",
+      "date": "2024-10-23",
+      "date_display": "Wednesday, October 23, 2024",
+      "month": "2024-10",
+      "body": "bos",
+      "meeting": "Formal meeting, 9:30 AM",
+      "decided_by": "Maricopa County Board of Supervisors",
+      "title": "Competition impracticable agreement with Arizona Jewish Historical Society",
+      "item": "27, C-06-25-154-X-00",
+      "amount": "$2,000,000",
+      "status": "Approved, 5-0",
+      "summary_paragraphs": [
+        "The agenda asks the Board to “Approve a Competition Impracticable agreement with Arizona Jewish Historical Society in the amount of $2,000,000.” It describes an agreement “for construction of the Arizona Holocaust Education Center,” under which “The County shall pay to AZJHS a one-time payment of two million dollars ($2,000,000) from Community Solutions Funding (CSF) to subsidize the cost of admission for public school students in Maricopa County to be admitted at no charge to the Holocaust Center.” The agreement is to become effective when fully executed and to expire 90 days after construction of the project is completed. The agenda text ends with the file number C-06-25-154-X-00.",
+        "The Summary of Action records approval 5-0, on a motion by Supervisor Thomas Galvin, seconded by Supervisor Clint Hickman, with ayes from Supervisors Jack Sellers, Thomas Galvin, Bill Gates, Clint Hickman and Steve Gallardo. Item 26 on the same agenda, which authorized the $2,000,000 Community Solutions Funding proposal for the same center, carries the file number C-06-25-150-X-00."
+      ],
+      "sources_label": "Sources",
+      "sources": [
+        {
+          "label": "Board of Supervisors meeting page, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Meetings/ViewMeeting?id=4420&doctype=1"
+        },
+        {
+          "label": "Summary of Action, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4420_Summary_10_23_2024_9_30_00_AM.pdf?documentType=3&meetingId=4420"
+        },
+        {
+          "label": "Minutes, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4420_Minutes_10_23_2024_9_30_00_AM.pdf?documentType=2&meetingId=4420"
+        },
+        {
+          "label": "Item 27 attachment: Agreement, Holocaust Center",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/AGREEMENT%20HOLOCAUST%20CENTER.PDF.pdf?documentType=1&meetingId=4420&itemId=248542&publishId=124667&isSection=False&isAttachment=True"
+        },
+        {
+          "label": "Item 27 attachment: Competition impracticable justification form",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/COMPETITION%20IMPRACTICABLE%20JUSTIFICATION%20FORM%20HM-PDF%20(006).PDF.pdf?documentType=1&meetingId=4420&itemId=248542&publishId=124666&isSection=False&isAttachment=True"
+        }
+      ]
+    },
+    {
+      "id": "d-bos-4420-67",
+      "date": "2024-10-23",
+      "date_display": "Wednesday, October 23, 2024",
+      "month": "2024-10",
+      "body": "bos",
+      "meeting": "Formal meeting, 9:30 AM",
+      "decided_by": "Maricopa County Board of Supervisors",
+      "title": "Revision of Policy A1125, Community Solutions Funding",
+      "item": "67, C-20-22-010-X-03",
+      "amount": "No amount stated",
+      "status": "Approved, 5-0",
+      "summary_paragraphs": [
+        "The agenda asks the Board to “Approve the revision to the Maricopa County Community Solutions Funding Policy (A1125)” and states: “This revision clarifies that funds must be appropriated by the deadline.” The Summary of Action records approval 5-0, on a motion by Supervisor Thomas Galvin, seconded by Supervisor Bill Gates, with ayes from Supervisors Jack Sellers, Thomas Galvin, Bill Gates, Clint Hickman and Steve Gallardo.",
+        "The attached redline draft shows the change to Section IV. The previous text required that funds “be utilized by December 31, 2024.” The revised text requires that funds “receive an approved budget appropriation through an agenda item by the Board of Supervisors by December 31, 2024,” and adds: “Funds may be expended after this date only if they were appropriated prior to this deadline.” The redline also shows the deletion of the sentence “Any carryforward requests for appropriated initiatives beyond that time frame will require formal majority approval by the Board of Supervisors.”",
+        "The policy’s revision history lists four versions: version 1, 07-14-2021 (“Initial version”); version 2, 03-01-2023 (“Extend end date from June 30, 2023 to June 30, 2024”); version 3, 03-27-2024 (“Extend end date from June 30, 2024 to December 31, 2024”); and version 4, 10-23-2024 (“Update policy so that funds must be appropriated by the deadline”). The agenda item and the policy header give the Board agenda number as C-20-22-010-X-03, while the revision history table lists the October 23, 2024 revision as C-20-22-010-X-02, the same number it gives for the March 27, 2024 revision."
+      ],
+      "sources_label": "Sources",
+      "sources": [
+        {
+          "label": "Board of Supervisors meeting page, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Meetings/ViewMeeting?id=4420&doctype=1"
+        },
+        {
+          "label": "Summary of Action, October 23, 2024",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/Formal_4420_Summary_10_23_2024_9_30_00_AM.pdf?documentType=3&meetingId=4420"
+        },
+        {
+          "label": "Item 67 attachment: Policy A1125 clean draft",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/A1125%20CLEAN%20DRAFT%20FINALOCT2024.PDF.pdf?documentType=1&meetingId=4420&itemId=248321&publishId=124724&isSection=False&isAttachment=True"
+        },
+        {
+          "label": "Item 67 attachment: Policy A1125 redline draft",
+          "url": "https://mccobagenda.databankcloud.com/AgendaOnline/Documents/DownloadFile/A1125%20REDLINE%20DRAFT%20FINALOCT2024.PDF.pdf?documentType=1&meetingId=4420&itemId=248321&publishId=124723&isSection=False&isAttachment=True"
+        }
       ]
     }
   ]
