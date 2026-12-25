@@ -81,3 +81,6 @@
 .pd .jump-local ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .9rem;list-style:none;padding:0;margin:0}
 @media (max-width:640px){.pd #map{height:440px}}
 @media print{.pd .controls,.pd .btn{display:none}}
+.pd .county-pick{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0 0}
+.pd .county-pick label{font-family:var(--sc);letter-spacing:.06em}
+.pd .county-pick select{min-height:2.75rem}

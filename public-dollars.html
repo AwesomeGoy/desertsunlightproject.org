@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public Dollars | Desert Sunlight Project</title>
-<meta name="description" content="Maricopa County public payments set beside the buildings at the listed addresses, from CMS Medicare DMEPOS files and USASpending federal assistance awards.">
+<meta name="description" content="Arizona public payments set beside the buildings at the listed addresses, from CMS Medicare DMEPOS files and USASpending federal assistance awards.">
 <link rel="canonical" href="https://desertsunlightproject.org/public-dollars.html">
 <meta name="theme-color" content="#1f1d3d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Desert Sunlight Project">
 <meta property="og:title" content="Public Dollars | Desert Sunlight Project">
-<meta property="og:description" content="Maricopa County public payments set beside the buildings at the listed addresses.">
+<meta property="og:description" content="Arizona public payments set beside the buildings at the listed addresses.">
 <meta property="og:url" content="https://desertsunlightproject.org/public-dollars.html">
 <meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,21 @@
 <nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html" aria-current="page">Public Dollars</a></li><li><a href="/ai-legislation.html">AI Legislation</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
 </div></header>
 
-<div class="page-head"><div class="wrap"><h1>Public Dollars vs. Physical Reality</h1><p>Maricopa County, Arizona. Public payment records set beside the buildings at the listed addresses.</p></div></div>
+<div class="page-head"><div class="wrap"><h1>Public Dollars vs. Physical Reality</h1><p>Arizona. Public payment records set beside the buildings at the listed addresses.</p></div></div>
 
 <main id="main" class="wrap pd">
 <section class="switcher" aria-labelledby="switch-h">
 <h2 id="switch-h">Choose a dataset</h2>
 <div class="opts" role="group" aria-label="Dataset">
-<button type="button" id="ds-medicare" data-dataset="medicare" aria-pressed="true"><strong>Medicare DMEPOS Suppliers (2024)</strong><span>828 Maricopa County suppliers · $178.5 million</span></button>
-<button type="button" id="ds-grants" data-dataset="grants" aria-pressed="false"><strong>Federal Assistance Awards (FY2024–FY2025)</strong><span>442 Maricopa County recipient addresses · $62.6 billion</span></button>
+<button type="button" id="ds-medicare" data-dataset="medicare" aria-pressed="true"><strong>Medicare DMEPOS Suppliers (2024)</strong><span>1,250 Arizona suppliers · $213.7 million</span></button>
+<button type="button" id="ds-grants" data-dataset="grants" aria-pressed="false"><strong>Federal Assistance Awards (FY2024–FY2025)</strong><span>1,322 Arizona recipient addresses · $73.0 billion</span></button>
 </div>
 </section>
+
+<div class="county-pick">
+<label for="f-county">County</label>
+<select id="f-county"><option value="">All Arizona</option></select>
+</div>
 
 <nav class="jump-local" aria-label="On this page"><ul>
 <li><a href="#overview">Overview</a></li>
@@ -56,7 +61,7 @@
 </aside>
 
 <section id="overview" aria-labelledby="overview-h">
-<h2 id="overview-h">Maricopa County at a glance</h2>
+<h2 id="overview-h">Arizona at a glance</h2>
 <dl class="kpis" id="kpis"><div><dt>Loading…</dt><dd></dd></div></dl>
 <p class="note" id="overview-note"></p>
 </section>
@@ -71,7 +76,7 @@
 <label><input type="radio" name="map-scope" value="all"> <span id="map-scope-all">All suppliers</span></label>
 </fieldset>
 </div>
-<div id="map" role="region" aria-label="Map of Maricopa County public-dollar records"></div>
+<div id="map" role="region" aria-label="Map of Arizona public-dollar records"></div>
 <ul class="legend" id="legend" aria-label="Map legend"></ul>
 <p class="note" id="map-status" aria-live="polite"></p>
 <details class="map-alt">
@@ -130,7 +135,7 @@
 <p class="note" id="table-status" aria-live="polite"></p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Records table, scroll horizontally for more columns">
 <table id="suppliers">
-<caption class="sr-only" id="table-caption">Maricopa County public-dollar records</caption>
+<caption class="sr-only" id="table-caption">Arizona public-dollar records</caption>
 <thead><tr id="table-head"></tr></thead>
 <tbody></tbody>
 </table>
