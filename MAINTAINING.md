@@ -82,3 +82,13 @@ Rules for this page:
 3. Say how each rating was reached (clause-by-clause reading or automated screen).
 4. Link each record to its tracker page and to the source URL the tracker gives. Do not invent official links.
 5. List public officials and court records only. Do not add personal details about private individuals.
+
+## Search page
+
+`search.html` is a client-side search across the records already on this site. It reads `search/index.json`, which is generated. Do not edit the index by hand.
+
+1. After changing Public Dollars data, `data/civic-watch.json`, `errors-and-questions.html`, `data/ai-legislation.json` or `tools.html`, rebuild: `python3 tools/build_search_index.py`.
+2. Check: `python3 tools/build_search_index.py --check` should say it is up to date.
+3. Commit `search/index.json` together with the data it was built from.
+
+The index covers the Arizona Medicare DMEPOS suppliers and USASpending recipient addresses in `public-dollars/data/`, the Civic Watch dispatches, the Errors and Questions entries, the AI Legislation records, and the project and section pages. Result links to Public Dollars use `?q=` (and `dataset=grants`), which `public-dollars/public-dollars.js` copies into the table search so the linked record is shown. The main nav lists Search after Tools on every page, including the `page.header` template in `data/civic-watch.json` and `NAV` in `tools/build_ai_legislation.py`.

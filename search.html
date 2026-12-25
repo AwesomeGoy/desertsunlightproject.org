@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Desert Sunlight Project</title>
+<meta name="description" content="Search Desert Sunlight Project records in one box: Arizona Medicare DMEPOS suppliers, USASpending federal assistance awards, Civic Watch dispatches, AI Legislation records and project pages.">
+<link rel="canonical" href="https://desertsunlightproject.org/search.html">
+<meta name="theme-color" content="#1f1d3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desert Sunlight Project">
+<meta property="og:title" content="Search | Desert Sunlight Project">
+<meta property="og:description" content="Search Desert Sunlight Project records in one box, with a link to each record.">
+<meta property="og:url" content="https://desertsunlightproject.org/search.html">
+<meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/search/search.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/search.html" aria-current="page">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html">Public Dollars</a></li><li><a href="/ai-legislation.html">AI Legislation</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Search the records</h1><p>One box for the records on this site. Every result links to the record it came from.</p></div></div>
+
+<main id="main" class="wrap srch">
+<noscript><p class="caveat">Search needs JavaScript. Without it, each section can still be browsed directly: <a href="/public-dollars.html">Public Dollars</a>, <a href="/civic-watch.html">Civic Watch</a>, <a href="/ai-legislation.html">AI Legislation</a> and <a href="/errors-and-questions.html">Errors and Questions</a>.</p></noscript>
+
+<form class="s-form" id="s-form" role="search" action="/search.html" method="get">
+<label for="q" class="s-label">Search by name, address, city, ZIP code, agency or keyword</label>
+<div class="s-row">
+<input type="search" id="q" name="q" autocomplete="off" enterkeyhint="search" placeholder="For example: Mesa, 85201, or a supplier name" aria-describedby="s-help">
+<button type="submit" class="btn s-go">Search</button>
+<button type="button" class="btn s-clear" id="s-clear" hidden>Clear</button>
+</div>
+<p class="note" id="s-help">All words in the box must match. The search runs in your browser; nothing you type is sent to a server.</p>
+</form>
+
+<div class="s-examples" id="s-examples"><span class="s-ex-label" id="s-ex-label">Try:</span><ul aria-labelledby="s-ex-label" id="s-ex-list"></ul></div>
+
+<div class="s-controls">
+<div class="s-pills" role="group" aria-label="Filter by dataset" id="s-pills">
+<button type="button" data-ds="all" aria-pressed="true">All</button>
+<button type="button" data-ds="medicare" aria-pressed="false">Medicare DMEPOS</button>
+<button type="button" data-ds="grants" aria-pressed="false">USASpending</button>
+<button type="button" data-ds="civic" aria-pressed="false">Civic Watch</button>
+<button type="button" data-ds="ai" aria-pressed="false">AI Legislation</button>
+<button type="button" data-ds="projects" aria-pressed="false">Projects</button>
+</div>
+<div class="s-sort">
+<label for="s-sort">Sort</label>
+<select id="s-sort"><option value="relevance">Relevance</option><option value="amount">Highest $</option><option value="az">A–Z</option></select>
+</div>
+</div>
+
+<p class="s-status" id="s-status" role="status" aria-live="polite">Loading the records…</p>
+
+<section aria-labelledby="s-results-h">
+<h2 id="s-results-h" class="sr-only">Results</h2>
+<ol class="s-results" id="s-results"></ol>
+<p class="s-more-wrap"><button type="button" class="btn" id="s-more" hidden>Show more results</button></p>
+</section>
+
+<section class="s-about" aria-labelledby="s-about-h">
+<h2 id="s-about-h">What this search covers</h2>
+<ul id="s-coverage"></ul>
+<p class="note">Dollar amounts are copied from the source records as published on this site. A payment recorded at an address is not a finding about the people or organisations there. Building matches compare a geocoded address with Microsoft building footprints, as described on <a href="/public-dollars.html#sources">Public Dollars, Sources &amp; method</a>. Always check the original record.</p>
+</section>
+</main>
+
+<footer class="site"><div class="wrap row">
+<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
+<p>Mesa, Arizona · Founded by D.A. Williams</p>
+</div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
+<script src="/search/search.js" defer></script>
+</body>
+</html>

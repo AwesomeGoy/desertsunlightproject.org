@@ -401,7 +401,7 @@
       if (!isGrants() && oig === 'yes' && !s.oig_excluded) return false;
       if (!isGrants() && oig === 'no' && s.oig_excluded) return false;
       if (!isNaN(min) && (s.payment || 0) < min) return false;
-      var hay = (s.name + ' ' + s.address + ' ' + s.city + ' ' + (s.npi || '') + ' ' + (s.uei || '') + ' ' + (s.specialty || '')).toLowerCase();
+      var hay = (s.name + ' ' + s.address + ' ' + s.city + ' ' + (s.zip || '') + ' ' + (s.npi || '') + ' ' + (s.id || '') + ' ' + (s.uei || '') + ' ' + (s.specialty || '')).toLowerCase();
       if (q && hay.indexOf(q) === -1) return false;
       return true;
     });
@@ -475,12 +475,21 @@
     });
   }
 
+  // A link from the Search page (?q=...) fills the table search so the linked record is shown.
+  function applyUrlQuery() {
+    var q = new URLSearchParams(location.search).get('q');
+    if (!q) return;
+    document.getElementById('f-search').value = q;
+    shown = 50;
+  }
+
   function paint() {
     byId = {};
     DATA.suppliers.forEach(function (s) { byId[rowId(s)] = s; byId[s.npi] = s; });
     sortKey = 'payment'; sortDir = -1; shown = 50;
     document.getElementById('f-search').value = '';
     document.getElementById('f-min').value = '';
+    applyUrlQuery();
     renderCopy();
     renderKpis();
     initMap();

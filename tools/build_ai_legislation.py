@@ -352,7 +352,7 @@ def build_data(f):
 # ---------------------------------------------------------------- rendering
 
 NAV = ('<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li>'
-       '<li><a href="/tools.html">Tools</a></li><li><a href="/civic-watch.html">Civic Watch</a></li>'
+       '<li><a href="/tools.html">Tools</a></li><li><a href="/search.html">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li>'
        '<li><a href="/public-dollars.html">Public Dollars</a></li>'
        '<li><a href="/ai-legislation.html" aria-current="page">AI Legislation</a></li>'
        '<li><a href="/errors-and-questions.html">Errors and Questions</a></li>'

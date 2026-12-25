@@ -1,0 +1,52 @@
+/* Desert Sunlight Project — Search page */
+.srch .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.srch{padding-bottom:2.5rem}
+.s-form{margin:0 0 1rem}
+.s-label{display:block;font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--ink);margin-bottom:.4rem}
+.s-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
+.s-row input[type=search]{flex:1 1 16rem;min-width:0;font:inherit;font-size:1.2rem;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:0;padding:.6rem .8rem;box-shadow:3px 3px 0 rgba(29,24,18,.14)}
+.s-row .btn{cursor:pointer;font-family:var(--sc);background:var(--ink);color:var(--paper);align-self:stretch}
+.s-row .btn.s-clear{background:transparent;color:var(--ink)}
+.s-form .note{margin:.9rem 0 0;font-size:1rem}
+
+.s-examples{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin:.6rem 0 1.1rem}
+.s-ex-label{font-family:var(--sc);letter-spacing:.08em}
+.s-examples ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.s-examples button{font:inherit;font-size:1rem;color:var(--rust);background:transparent;border:1px dashed var(--rust);padding:.15rem .65rem;cursor:pointer;line-height:1.4}
+.s-examples button:hover{background:var(--paper2)}
+
+.s-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem 1.2rem;border-top:3px double var(--ink);border-bottom:1px solid var(--rule);padding:.6rem 0}
+.s-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.s-pills button{font-family:var(--sc);font-size:1rem;letter-spacing:.06em;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.3rem .7rem;cursor:pointer;line-height:1.3}
+.s-pills button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.s-pills button .n{font-family:var(--serif);letter-spacing:0;font-size:.92em;opacity:.85}
+.s-sort{display:flex;align-items:center;gap:.45rem}
+.s-sort label{font-family:var(--sc);letter-spacing:.06em}
+.s-sort select{font:inherit;font-size:1rem;color:var(--ink);background:#fffaf0;border:1px solid var(--ink);border-radius:0;padding:.3rem .5rem}
+
+.s-status{margin:1rem 0 .4rem;font-style:italic;color:var(--muted)}
+.s-results{list-style:none;margin:0;padding:0}
+.s-card{border-bottom:1px solid var(--rule);padding:.9rem .1rem 1rem}
+.s-badge{display:inline-block;font-family:var(--sc);font-size:.86rem;letter-spacing:.08em;color:var(--paper);background:var(--rust-d);padding:.05rem .5rem;margin:0 0 .3rem}
+.s-badge[data-d=grants]{background:#3d4a2a}
+.s-badge[data-d=civic]{background:#2f3d5c}
+.s-badge[data-d=ai]{background:#4a3458}
+.s-badge[data-d=projects]{background:var(--ink)}
+.s-card h3{margin:.1rem 0 .25rem;font-family:var(--display);font-weight:700;font-size:1.28rem;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.s-card h3 a{color:var(--ink)}
+.s-where{margin:.1rem 0;color:var(--muted)}
+.s-facts{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:.25rem 0;padding:0;list-style:none}
+.s-facts li{margin:0}
+.s-amt{font-weight:700;color:var(--ink)}
+.s-snip{margin:.3rem 0 .45rem}
+.s-links{margin:.2rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.s-more-wrap{text-align:center;margin:1.2rem 0}
+.s-more-wrap .btn{cursor:pointer}
+.s-empty{padding:1rem 0;border-bottom:1px solid var(--rule)}
+.s-about{margin-top:2.4rem;border-top:3px double var(--ink);padding-top:1rem}
+.s-about li{margin:.2rem 0}
+mark{background:#f3dc8a;color:inherit;padding:0 .05em}
+@media(max-width:480px){
+ .s-row .btn{flex:1 1 auto}
+ .s-card h3{font-size:1.18rem}
+}
