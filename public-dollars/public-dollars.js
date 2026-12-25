@@ -158,6 +158,10 @@
         '<li><strong>$ / sq ft</strong> = summed Award Amount for that recipient address ÷ footprint area of the matched building. Left blank when there is no footprint match or the summed amount is not positive.</li>' +
         '<li><strong>Shared street address</strong> groups recipient records whose normalised street and city match, including different UEIs at the same building.</li>' +
         '<li><strong>Shared UEI</strong> groups one Unique Entity ID that appears at more than one street address.</li>' +
+        '</ul><h3>Data notes</h3><ul>' +
+        '<li><strong>Approximate addresses and missing aerials</strong>: 157 grant recipient addresses (mostly PO boxes) resolve only to a ZIP code or street and are never matched to a building; 26 grant outlier cards have no aerial image for that reason.</li>' +
+        '<li><strong>Small building footprints</strong>: A small single-building footprint at a headquarters or listed address can inflate dollars-per-square-foot ratios for multi-building, campus, tribal or county recipients (for example, Pascua Yaqui Tribe and Pinal County).</li>' +
+        '<li><strong>No assessor or parcel lookups</strong>: County assessor and parcel records are not used for any county.</li>' +
         '</ul>';
     } else {
       el.innerHTML = '<ol class="sources">' +
@@ -176,6 +180,9 @@
         '<li><strong>$ / beneficiary</strong> and <strong>claims / beneficiary</strong> use the CMS supplier totals; blank where CMS suppressed the beneficiary count.</li>' +
         '<li><strong>Physical DME/supply focus</strong> = CMS specialties for medical supply companies, prosthetists, orthotists, home infusion therapy, clinic or group practices, and “All Other Suppliers”. Retail pharmacies, mass immunizers, centralized flu billers and individual physician or therapist offices appear only under “All suppliers”.</li>' +
         '<li><strong>Cluster relation</strong>: “same organisation” means every member has the same normalised name; “same chain” means a shared chain brand (for example CVS); “shared mailing address” means different names but one NPPES mailing address; “distinct organisations” means none of those apply.</li>' +
+        '</ul><h3>Data notes</h3><ul>' +
+        '<li><strong>Approximate addresses and county coverage</strong>: 1 supplier resolves only to a ZIP code or street and is not matched to a building. Greenlee County has no listed 2024 Medicare DMEPOS suppliers.</li>' +
+        '<li><strong>No assessor or parcel lookups</strong>: County assessor and parcel records are not used for any county.</li>' +
         '</ul>';
     }
   }
