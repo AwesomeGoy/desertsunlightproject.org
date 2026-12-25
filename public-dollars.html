@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Dollars | Desert Sunlight Project</title>
+<meta name="description" content="Maricopa County public payments set beside the buildings at the listed addresses, from CMS Medicare DMEPOS files and USASpending federal assistance awards.">
+<link rel="canonical" href="https://desertsunlightproject.org/public-dollars.html">
+<meta name="theme-color" content="#1f1d3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desert Sunlight Project">
+<meta property="og:title" content="Public Dollars | Desert Sunlight Project">
+<meta property="og:description" content="Maricopa County public payments set beside the buildings at the listed addresses.">
+<meta property="og:url" content="https://desertsunlightproject.org/public-dollars.html">
+<meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/public-dollars/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="/public-dollars/public-dollars.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html" aria-current="page">Public Dollars</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Public Dollars vs. Physical Reality</h1><p>Maricopa County, Arizona. Public payment records set beside the buildings at the listed addresses.</p></div></div>
+
+<main id="main" class="wrap pd">
+<section class="switcher" aria-labelledby="switch-h">
+<h2 id="switch-h">Choose a dataset</h2>
+<div class="opts" role="group" aria-label="Dataset">
+<button type="button" id="ds-medicare" data-dataset="medicare" aria-pressed="true"><strong>Medicare DMEPOS Suppliers (2024)</strong><span>828 Maricopa County suppliers · $178.5 million</span></button>
+<button type="button" id="ds-grants" data-dataset="grants" aria-pressed="false"><strong>Federal Assistance Awards (FY2024–FY2025)</strong><span>442 Maricopa County recipient addresses · $62.6 billion</span></button>
+</div>
+</section>
+
+<nav class="jump-local" aria-label="On this page"><ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#map-section">Map</a></li>
+<li><a href="#outliers">Outlier cards</a></li>
+<li><a href="#clusters">Shared addresses</a></li>
+<li><a href="#table-section">Full table</a></li>
+<li><a href="#sources">Sources &amp; method</a></li>
+</ul></nav>
+
+<p class="note" id="dataset-status" aria-live="polite"></p>
+
+<aside class="caveat" aria-labelledby="caveat-h">
+<h2 id="caveat-h">Read this first</h2>
+<div id="caveat-body"></div>
+</aside>
+
+<section id="overview" aria-labelledby="overview-h">
+<h2 id="overview-h">Maricopa County at a glance</h2>
+<dl class="kpis" id="kpis"><div><dt>Loading…</dt><dd></dd></div></dl>
+<p class="note" id="overview-note"></p>
+</section>
+
+<section id="map-section" aria-labelledby="map-h">
+<h2 id="map-h">Map</h2>
+<p id="map-intro"></p>
+<div class="controls" role="group" aria-label="Map filters" id="map-scope-wrap">
+<fieldset>
+<legend id="map-scope-legend">Shown</legend>
+<label><input type="radio" name="map-scope" value="focus" checked> <span id="map-scope-focus">Physical DME/supply focus</span></label>
+<label><input type="radio" name="map-scope" value="all"> <span id="map-scope-all">All suppliers</span></label>
+</fieldset>
+</div>
+<div id="map" role="region" aria-label="Map of Maricopa County public-dollar records"></div>
+<ul class="legend" id="legend" aria-label="Map legend"></ul>
+<p class="note" id="map-status" aria-live="polite"></p>
+<details class="map-alt">
+<summary>Prefer a list? The same records are in the sortable table below.</summary>
+<p><a href="#table-section">Jump to the full table</a>.</p>
+</details>
+</section>
+
+<section id="outliers" aria-labelledby="outliers-h">
+<h2 id="outliers-h">Top outlier cards</h2>
+<p id="outliers-intro"></p>
+<div class="cards" id="cards"></div>
+</section>
+
+<section id="clusters" aria-labelledby="clusters-h">
+<h2 id="clusters-h">Shared contact and address clusters</h2>
+<p id="clusters-intro"></p>
+<div class="controls">
+<label for="cluster-kind">Show</label>
+<select id="cluster-kind"></select>
+<label><input type="checkbox" id="cluster-distinct"> Only clusters with distinct organisation names</label>
+</div>
+<p class="note" id="cluster-status" aria-live="polite"></p>
+<div id="cluster-list" class="cluster-list"></div>
+</section>
+
+<section id="table-section" aria-labelledby="table-h">
+<h2 id="table-h">Full table</h2>
+<div class="controls filters">
+<fieldset id="tbl-scope-wrap">
+<legend>Shown</legend>
+<label><input type="radio" name="tbl-scope" value="all" checked> <span id="tbl-scope-all">All</span></label>
+<label><input type="radio" name="tbl-scope" value="focus"> <span id="tbl-scope-focus">Physical DME/supply focus</span></label>
+</fieldset>
+<div>
+<label for="f-search">Search name, address or identifier</label>
+<input type="search" id="f-search" autocomplete="off">
+</div>
+<div>
+<label for="f-city">City</label>
+<select id="f-city"><option value="">All cities</option></select>
+</div>
+<div id="oig-filter-wrap">
+<label for="f-oig">HHS-OIG status</label>
+<select id="f-oig">
+<option value="">Any</option>
+<option value="yes">On LEIE exclusion list</option>
+<option value="no">No LEIE match</option>
+</select>
+</div>
+<div>
+<label for="f-min" id="f-min-label">Minimum dollars</label>
+<input type="number" id="f-min" min="0" step="1000" inputmode="numeric" placeholder="0">
+</div>
+</div>
+<p class="note" id="table-status" aria-live="polite"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Records table, scroll horizontally for more columns">
+<table id="suppliers">
+<caption class="sr-only" id="table-caption">Maricopa County public-dollar records</caption>
+<thead><tr id="table-head"></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<button type="button" id="show-more" class="btn">Show more rows</button>
+</section>
+
+<section id="sources" aria-labelledby="sources-h">
+<h2 id="sources-h">Primary sources and methodology</h2>
+<div id="sources-body"></div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap row">
+<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
+<p>Mesa, Arizona · Founded by D.A. Williams</p>
+</div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
+<script src="/public-dollars/lib/leaflet/leaflet.js" defer></script>
+<script src="/public-dollars/public-dollars.js" defer></script>
+</body>
+</html>
