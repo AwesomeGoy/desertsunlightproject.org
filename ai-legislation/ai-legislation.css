@@ -1,0 +1,41 @@
+/* AI Legislation page only. Scoped so the site masthead, nav, footer and back-to-top stay unchanged. */
+.ail section{margin-top:2.2rem}
+.ail .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ail .jump-local{margin:.8rem 0 0}
+.ail .jump-local ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .9rem;list-style:none;padding:0;margin:0}
+.ail .caveat{margin-top:1.2rem;border:2px solid var(--ink);background:rgba(255,255,255,.28);padding:.9rem 1.2rem}
+.ail .caveat h2{font-size:1.35rem}
+.ail .caveat p{margin:.4rem 0}
+.ail .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.8rem;margin:1rem 0;padding:0}
+.ail .kpis div{border:1px solid var(--rule);background:rgba(255,255,255,.28);padding:.7rem .85rem}
+.ail .kpis dt{font-family:var(--sc);letter-spacing:.08em;font-size:1rem;color:var(--muted)}
+.ail .kpis dd{margin:.15rem 0 0;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.15}
+.ail .kpis dd small{display:block;font-family:var(--serif);font-weight:400;font-size:.9rem;color:var(--muted)}
+.ail .note{color:var(--muted);font-size:.98rem;background:none;border:0;outline:0;padding:0;margin:.4rem 0;max-width:none}
+.ail .controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end;margin:.6rem 0 1rem}
+.ail .filters>div{display:flex;flex-direction:column;gap:.15rem}
+.ail .filters label{font-family:var(--sc);letter-spacing:.06em}
+.ail input[type=search],.ail select{font:inherit;padding:.35rem .5rem;border:1px solid var(--rule);background:#fbf6ea;color:var(--text);min-width:12rem;max-width:100%}
+.ail .status{color:var(--muted);font-size:.98rem}
+.ail ol.recs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ail .rec{scroll-margin-top:1rem}
+.ail .rec[hidden]{display:none}
+.ail .rec-h,.ail .sub-h{font-family:var(--sc);letter-spacing:.08em;margin:.6rem 0 .2rem}
+.ail .oif{margin-top:.8rem;border-left:4px solid var(--rule);padding:.1rem .2rem .1rem .8rem;background:rgba(255,255,255,.22)}
+.ail .oif-h{margin:.3rem 0}
+.ail .rate{display:inline-block;border:1px solid var(--ink);padding:0 .45rem;font-family:var(--sc);letter-spacing:.05em;background:var(--paper2)}
+.ail .rate.r--2{border-width:2px;font-weight:700}
+.ail .rate.r-unrated{border-style:dashed}
+.ail ul.quotes{padding-left:1.1rem}
+.ail ul.quotes li{margin:.35rem 0}
+.ail ul.quotes .sec{font-family:var(--sc);letter-spacing:.04em;margin-right:.3rem}
+.ail ul.quotes .eff{display:block;color:var(--muted);font-size:.98rem}
+.ail ul.hist{padding-left:1.1rem}
+.ail .table-wrap{overflow-x:auto;border:1px solid var(--rule);background:rgba(255,255,255,.25)}
+.ail table{border-collapse:collapse;width:100%;font-size:.98rem}
+.ail th,.ail td{padding:.4rem .55rem;border-bottom:1px solid #c9b995;text-align:left;vertical-align:top}
+.ail thead th{background:var(--paper2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.ail tbody tr:nth-child(even){background:rgba(120,85,30,.05)}
+.ail tr{scroll-margin-top:1rem}
+.ail .sources li{margin:.35rem 0}
+@media print{.ail .controls{display:none}}

@@ -65,3 +65,20 @@ Rules for this page:
 ## Navigation
 
 The main nav is repeated by hand on every page. `civic-watch.html` takes its nav from the `page.header` template in `data/civic-watch.json`, so a nav change must be made there as well, and then `civic-watch.html` rebuilt. After changing the nav, check that it wraps cleanly at desktop and phone widths (320px and 390px) and that no line starts with a stray separator.
+
+## AI Legislation page
+
+`ai-legislation.html` is generated. Do not edit it by hand. It lists the Arizona records in the OIF AI Legislation Tracker (https://legislationtracker.ai/, Open Intelligence Foundation): Arizona state AI measures, the Arizona state legislators who authored them, federal AI bills sponsored or cosponsored by Arizona members of Congress, and AI lawsuits filed in Arizona courts.
+
+1. Refresh the data and rebuild the page: `python3 tools/build_ai_legislation.py`. This downloads the tracker's JSON feeds, writes the Arizona subset to `data/ai-legislation.json`, and writes `ai-legislation.html`.
+2. To rebuild the page from the saved data only: `python3 tools/build_ai_legislation.py --render-only`.
+3. Check: `python3 tools/build_ai_legislation.py --check` should say it is up to date.
+4. Commit `data/ai-legislation.json` and `ai-legislation.html` together.
+
+Rules for this page:
+
+1. Keep the legislative or court record (number, title, status, sponsor, dates, docket) separate from the OIF rating. Label every rating as OIF analysis.
+2. A record with `rated: false` or no score is "Not yet rated". Never count it as no material effect.
+3. Say how each rating was reached (clause-by-clause reading or automated screen).
+4. Link each record to its tracker page and to the source URL the tracker gives. Do not invent official links.
+5. List public officials and court records only. Do not add personal details about private individuals.
