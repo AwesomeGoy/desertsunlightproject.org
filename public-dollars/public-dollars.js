@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   var cache = {};
+  var county = '';
+  var FULL = null;
   var DATA = null;
   var byId = {};
   var kind = 'medicare';
@@ -9,7 +11,7 @@
   var clusterBound = false;
 
   var FILES = {
-    medicare: '/public-dollars/data/maricopa.json',
+    medicare: '/public-dollars/data/medicare.json',
     grants: '/public-dollars/data/grants.json'
   };
 
@@ -107,46 +109,59 @@
       caveat.innerHTML = '<p>Every figure in this dataset comes from public federal or open datasets: USASpending.gov assistance awards, the ArcGIS World Geocoding Service, Microsoft US Building Footprints, and USGS aerial imagery.</p>' +
         '<p><strong>A high dollars-per-square-foot ratio is a mathematical comparison, not an accusation of fraud or wrongdoing.</strong> Federal assistance awards are often recorded at a headquarters or agency office and then passed through to other organisations, localities, or beneficiaries across Arizona. Award Amount is the award total reported by USASpending, which can span more than one fiscal year. Building footprints trace the whole roof outline, not the floor space a single tenant uses, and a listed suite can sit inside a multi-tenant building. Nothing here establishes that any recipient did anything improper.</p>';
       document.getElementById('map-intro').textContent = 'Each circle is one recipient at one listed street address. Circle colour and size follow USASpending award dollars per square foot of matched building footprint. Grey circles have no matched footprint. Use the layer switcher at the top right of the map to change between satellite and street views.';
-      document.getElementById('outliers-intro').textContent = 'The first 15 cards are the highest dollars-per-square-foot among building-matched recipients with at least $50,000 in reported award amounts. The last cards are the largest recipients by total award amount that were not already listed. Aerial images are USGS National Map imagery centred on each recipient’s geocoded address (red ring).';
-      document.getElementById('clusters-intro').textContent = 'A shared-address cluster is a normalised street address listed by two or more recipient records. A shared-UEI cluster is one Unique Entity ID listed at two or more street addresses. State agencies, cities and related organisations often share a building or use more than one address, so a shared address is common and is not evidence of anything improper.';
+      document.getElementById('outliers-intro').textContent = 'The first cards (up to 15) are the highest dollars-per-square-foot among building-matched recipients with at least $50,000 in reported award amounts. The last cards are the largest recipients by total award amount that were not already listed. Aerial images are USGS National Map imagery centred on each recipient’s geocoded address (red ring).';
+      document.getElementById('clusters-intro').textContent = 'A shared-address cluster is a normalised street address listed by two or more recipient records. A shared-UEI cluster is one Unique Entity ID listed at two or more street addresses. With a county selected, a cluster appears if any member is in that county. State agencies, cities and related organisations often share a building or use more than one address, so a shared address is common and is not evidence of anything improper.';
       document.getElementById('map-scope-wrap').hidden = true;
       document.getElementById('tbl-scope-wrap').hidden = true;
       document.getElementById('oig-filter-wrap').hidden = true;
       document.getElementById('f-min-label').textContent = 'Minimum award amount ($)';
-      document.getElementById('table-caption').textContent = 'Maricopa County federal assistance award recipients, FY2024–FY2025';
+      document.getElementById('table-caption').textContent = areaName() + ' federal assistance award recipients, FY2024–FY2025';
     } else {
       caveat.innerHTML = '<p>Every figure in this dataset comes from public federal or open datasets: CMS Medicare billing files, the NPPES provider registry, the HHS-OIG exclusion list, the U.S. Census geocoder, Microsoft US Building Footprints, and USGS aerial imagery.</p>' +
         '<p><strong>A high dollars-per-square-foot ratio is a mathematical comparison, not an accusation of fraud or wrongdoing.</strong> Legitimate explanations include a supplier occupying one suite inside a multi-tenant building, a corporate or billing headquarters, mail-order or specialty-pharmacy fulfillment shipped from elsewhere, and chain locations. Building footprints trace the whole roof outline, not the floor space a single tenant uses, and a footprint can be out of date. Nothing here establishes that any supplier did anything improper.</p>';
       document.getElementById('map-intro').textContent = 'Each circle is one supplier NPI at its geocoded practice address. Circle colour and size follow 2024 Medicare dollars per square foot of matched building footprint. Grey circles have no matched footprint. Use the layer switcher at the top right of the map to change between satellite and street views.';
-      document.getElementById('outliers-intro').textContent = 'The first 15 cards are the highest dollars-per-square-foot among building-matched physical DME, medical supply, orthotic, prosthetic, home-health and clinic suppliers with at least $50,000 in 2024 Medicare payments. The last cards are the largest suppliers by total 2024 Medicare payments that were not already listed. Aerial images are USGS National Map imagery centred on each supplier’s geocoded address (red ring).';
-      document.getElementById('clusters-intro').textContent = 'A cluster is a phone number, fax number or street address listed by two or more distinct Maricopa County supplier NPIs in the NPPES registry (phones and faxes) or the CMS address file (street addresses). Multi-location practices and chains routinely share a central phone or fax, so a shared contact is common and is not evidence of anything improper.';
+      document.getElementById('outliers-intro').textContent = 'The first cards (up to 15) are the highest dollars-per-square-foot among building-matched physical DME, medical supply, orthotic, prosthetic, home-health and clinic suppliers with at least $50,000 in 2024 Medicare payments. The last cards are the largest suppliers by total 2024 Medicare payments that were not already listed. Aerial images are USGS National Map imagery centred on each supplier’s geocoded address (red ring).';
+      document.getElementById('clusters-intro').textContent = 'A cluster is a phone number, fax number or street address listed by two or more distinct Arizona supplier NPIs in the NPPES registry (phones and faxes) or the CMS address file (street addresses). With a county selected, a cluster appears if any member is in that county. Multi-location practices and chains routinely share a central phone or fax, so a shared contact is common and is not evidence of anything improper.';
       document.getElementById('map-scope-wrap').hidden = false;
       document.getElementById('tbl-scope-wrap').hidden = false;
       document.getElementById('oig-filter-wrap').hidden = false;
       document.getElementById('f-min-label').textContent = 'Minimum 2024 Medicare payment ($)';
-      document.getElementById('map-scope-all').textContent = 'All 828 suppliers';
-      document.getElementById('tbl-scope-all').textContent = 'All 828 suppliers';
-      document.getElementById('table-caption').textContent = 'Maricopa County Medicare DMEPOS suppliers, 2024';
+      document.getElementById('map-scope-all').textContent = 'All ' + int(DATA.suppliers.length) + ' suppliers';
+      document.getElementById('tbl-scope-all').textContent = 'All ' + int(DATA.suppliers.length) + ' suppliers';
+      document.getElementById('table-caption').textContent = areaName() + ' Medicare DMEPOS suppliers, 2024';
     }
     renderSources();
     renderLegend();
+  }
+
+  function coverage() {
+    var m = FULL.summary;
+    var total = FULL.suppliers.length;
+    return int(m.mapped) + ' of ' + int(total) + ' records statewide have a map point (' + int(m.mapped_approximate) + ' approximate); ' +
+      int(m.building_matched) + ' are matched to a building footprint and ' + int(m.building_unmatched) + ' are not. ' +
+      int(m.county_unknown) + ' could not be assigned to a county and appear only under All Arizona. Aerial images are stored for outlier cards only. No assessor or parcel lookup is used for any county.';
   }
 
   function renderSources() {
     var el = document.getElementById('sources-body');
     if (isGrants()) {
       el.innerHTML = '<ol class="sources">' +
-        '<li><strong>USASpending.gov, federal assistance awards.</strong> Recipient name, UEI, listed recipient address, awarding agency, award type, description and Award Amount. Search window: federal fiscal years 2024 and 2025 (1 October 2023 through 30 September 2025). Award types: block grant, formula grant, project grant and cooperative agreement. Recipient location filtered to Maricopa County, Arizona. <a href="https://www.usaspending.gov/">usaspending.gov</a> · <a href="https://api.usaspending.gov/api/v2/search/spending_by_award/">award search API</a></li>' +
+        '<li><strong>USASpending.gov, federal assistance awards.</strong> Recipient name, UEI, listed recipient address, awarding agency, award type, description and Award Amount. Search window: federal fiscal years 2024 and 2025 (1 October 2023 through 30 September 2025). Award types: block grant, formula grant, project grant and cooperative agreement. Recipient location filtered to Arizona; county is the county USASpending returns for that filter. <a href="https://www.usaspending.gov/">usaspending.gov</a> · <a href="https://api.usaspending.gov/api/v2/search/spending_by_award/">award search API</a></li>' +
         '<li><strong>Arizona OpenBooks and AHCCCS.</strong> Checked first for a direct bulk file with both recipient street addresses and dollar amounts. OpenBooks did not expose a clean bulk street-address file for this comparison, and AHCCCS does not publish a bulk provider-payment file with street addresses, so this dataset uses USASpending instead.</li>' +
-        '<li><strong>ArcGIS World Geocoding Service.</strong> Rooftop-level coordinates for each listed address. <a href="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer">geocode.arcgis.com</a></li>' +
+        '<li><strong>ArcGIS World Geocoding Service.</strong> Coordinates for each listed address. Some addresses (mostly PO boxes) resolve only to a ZIP code or street; those points are labelled approximate and are never matched to a building. <a href="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer">geocode.arcgis.com</a></li>' +
         '<li><strong>Microsoft US Building Footprints.</strong> Building outlines. A recipient is matched to the footprint containing its geocoded point, otherwise to the nearest footprint within 5 metres. Area is computed in EPSG:26912 and converted to square feet. <a href="https://github.com/microsoft/USBuildingFootprints">github.com/microsoft/USBuildingFootprints</a></li>' +
         '<li><strong>USGS National Map imagery.</strong> Aerial thumbnails. <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer">basemap.nationalmap.gov — USGS Imagery Only</a></li>' +
         '<li><strong>Basemaps.</strong> Esri World Imagery and OpenStreetMap contributors.</li>' +
         '</ol><h3>Definitions</h3><ul>' +
-        '<li><strong>Recipient address</strong> = one recipient UEI at one normalised street address. Suite, floor and spelling variants of the same street were grouped. 125 awards totalling $7,114,532 were listed as redacted or masked for privacy and have no street address, so they are excluded from the map, the ratios and the recipient count.</li>' +
+        '<li><strong>Coverage</strong>: ' + coverage() + '</li>' +
+        '<li><strong>Recipient address</strong> = one recipient UEI at one normalised street address. Suite, floor and spelling variants of the same street were grouped. ' + int(FULL.summary.excluded_awards) + ' awards totalling ' + money(FULL.summary.excluded_amount) + ' were listed as redacted or masked for privacy and have no street address, so they are excluded from the map, the ratios and the recipient count.</li>' +
         '<li><strong>$ / sq ft</strong> = summed Award Amount for that recipient address ÷ footprint area of the matched building. Left blank when there is no footprint match or the summed amount is not positive.</li>' +
         '<li><strong>Shared street address</strong> groups recipient records whose normalised street and city match, including different UEIs at the same building.</li>' +
         '<li><strong>Shared UEI</strong> groups one Unique Entity ID that appears at more than one street address.</li>' +
+        '</ul><h3>Data notes</h3><ul>' +
+        '<li><strong>Approximate addresses and missing aerials</strong>: 157 grant recipient addresses (mostly PO boxes) resolve only to a ZIP code or street and are never matched to a building; 26 grant outlier cards have no aerial image for that reason.</li>' +
+        '<li><strong>Small building footprints</strong>: A small single-building footprint at a headquarters or listed address can inflate dollars-per-square-foot ratios for multi-building, campus, tribal or county recipients (for example, Pascua Yaqui Tribe and Pinal County).</li>' +
+        '<li><strong>No assessor or parcel lookups</strong>: County assessor and parcel records are not used for any county.</li>' +
         '</ul>';
     } else {
       el.innerHTML = '<ol class="sources">' +
@@ -154,16 +169,20 @@
         '<li><strong>CMS Medicare DMEPOS by Supplier and Service, 2024.</strong> Top billed HCPCS codes. Line payments are estimated as average Medicare payment × services. CMS suppresses some service rows and beneficiary counts below 11. <a href="https://data.cms.gov/provider-summary-by-type-of-service/medicare-durable-medical-equipment-devices-supplies/medicare-durable-medical-equipment-devices-supplies-by-supplier-and-service">data.cms.gov — DMEPOS by Supplier and Service</a></li>' +
         '<li><strong>NPPES NPI Registry.</strong> Practice phone and fax, mailing address and NPI status, used for the shared-contact clusters. <a href="https://npiregistry.cms.hhs.gov/">npiregistry.cms.hhs.gov</a></li>' +
         '<li><strong>HHS-OIG List of Excluded Individuals/Entities (LEIE).</strong> Matched by NPI, and by exact normalised name plus Arizona address state. <a href="https://oig.hhs.gov/exclusions/exclusions_list.asp">oig.hhs.gov — LEIE</a></li>' +
-        '<li><strong>U.S. Census Bureau geocoder.</strong> County assignment (Maricopa County = county FIPS 04013). <a href="https://geocoding.geo.census.gov/">geocoding.geo.census.gov</a></li>' +
-        '<li><strong>ArcGIS World Geocoding Service.</strong> Rooftop-level coordinates for each Maricopa address. <a href="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer">geocode.arcgis.com</a></li>' +
+        '<li><strong>U.S. Census Bureau geocoder.</strong> County assignment, by address match, then by the county containing the geocoded point. <a href="https://geocoding.geo.census.gov/">geocoding.geo.census.gov</a></li>' +
+        '<li><strong>ArcGIS World Geocoding Service.</strong> Coordinates for each practice address. <a href="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer">geocode.arcgis.com</a></li>' +
         '<li><strong>Microsoft US Building Footprints.</strong> Building outlines. A supplier is matched to the footprint containing its rooftop point, otherwise to the nearest footprint within 5 metres. Area is computed in EPSG:26912 (NAD83 / UTM zone 12N) and converted to square feet. <a href="https://github.com/microsoft/USBuildingFootprints">github.com/microsoft/USBuildingFootprints</a></li>' +
         '<li><strong>USGS National Map imagery.</strong> Aerial thumbnails. <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer">basemap.nationalmap.gov — USGS Imagery Only</a></li>' +
         '<li><strong>Basemaps.</strong> Esri World Imagery and OpenStreetMap contributors.</li>' +
         '</ol><h3>Definitions</h3><ul>' +
+        '<li><strong>Coverage</strong>: ' + coverage() + '</li>' +
         '<li><strong>$ / sq ft</strong> = 2024 Medicare payment to the supplier ÷ footprint area of the matched building.</li>' +
         '<li><strong>$ / beneficiary</strong> and <strong>claims / beneficiary</strong> use the CMS supplier totals; blank where CMS suppressed the beneficiary count.</li>' +
         '<li><strong>Physical DME/supply focus</strong> = CMS specialties for medical supply companies, prosthetists, orthotists, home infusion therapy, clinic or group practices, and “All Other Suppliers”. Retail pharmacies, mass immunizers, centralized flu billers and individual physician or therapist offices appear only under “All suppliers”.</li>' +
         '<li><strong>Cluster relation</strong>: “same organisation” means every member has the same normalised name; “same chain” means a shared chain brand (for example CVS); “shared mailing address” means different names but one NPPES mailing address; “distinct organisations” means none of those apply.</li>' +
+        '</ul><h3>Data notes</h3><ul>' +
+        '<li><strong>Approximate addresses and county coverage</strong>: 1 supplier resolves only to a ZIP code or street and is not matched to a building. Greenlee County has no listed 2024 Medicare DMEPOS suppliers.</li>' +
+        '<li><strong>No assessor or parcel lookups</strong>: County assessor and parcel records are not used for any county.</li>' +
         '</ul>';
     }
   }
@@ -180,11 +199,11 @@
         ['Shared UEI, multiple addresses', int(m.shared_uei_clusters), 'one UEI listed at more than one street address'],
         ['Redacted awards excluded', int(m.excluded_awards), money(m.excluded_amount) + ' with no public street address']
       ];
-      document.getElementById('overview-note').textContent = 'Award Amount is the award total reported by USASpending for assistance awards returned for Maricopa County recipient locations in FY2024–FY2025. It is not a count of dollars spent inside the listed building.';
+      document.getElementById('overview-note').textContent = 'Award Amount is the award total reported by USASpending for assistance awards returned for recipient locations in ' + areaName() + ' in FY2024–FY2025. It is not a count of dollars spent inside the listed building.';
     } else {
       items = [
-        ['Maricopa suppliers', int(m.maricopa_suppliers), 'of ' + int(m.az_suppliers) + ' Arizona DMEPOS suppliers'],
-        ['2024 Medicare payments', money(m.maricopa_payment), 'Arizona total ' + money(m.az_payment)],
+        [county ? 'County suppliers' : 'Arizona suppliers', int(m.suppliers), county ? 'of ' + int(m.az_suppliers) + ' Arizona DMEPOS suppliers' : 'in all 15 counties’ CMS file'],
+        ['2024 Medicare payments', money(m.payment), county ? 'Arizona total ' + money(m.az_payment) : 'Statewide total'],
         ['Building-matched', int(m.building_matched), m.building_within + ' inside a footprint, ' + m.building_nearest_5m + ' within 5 m; ' + m.building_unmatched + ' unmatched'],
         ['HHS-OIG exclusion matches', int(m.oig_excluded), 'by NPI or exact name + Arizona'],
         ['Shared phone clusters', int(m.shared_phone_clusters), m.shared_phone_clusters_distinct_orgs + ' with distinct organisation names'],
@@ -192,17 +211,23 @@
         ['Shared street address clusters', int(m.shared_address_clusters), m.shared_building_street_clusters + ' when suites in the same building are grouped'],
         ['Physical DME/supply focus', int(m.focus_suppliers), money(m.focus_payment) + ' in 2024 payments']
       ];
-      document.getElementById('overview-note').textContent = 'Beneficiary counts are suppressed by CMS for ' + m.beneficiaries_suppressed + ' Maricopa suppliers; per-beneficiary ratios are left blank for those rows.';
+      document.getElementById('overview-note').textContent = 'Beneficiary counts are suppressed by CMS for ' + m.beneficiaries_suppressed + ' suppliers in ' + areaName() + '; per-beneficiary ratios are left blank for those rows.';
     }
     document.getElementById('kpis').innerHTML = items.map(function (it) {
       return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '<small>' + esc(it[2]) + '</small></dd></div>';
     }).join('');
   }
 
+  function placeNote(s) {
+    var approx = s.lat != null && ['PointAddress', 'Subaddress', 'StreetAddress', 'POI'].indexOf(s.geocode_type) === -1;
+    return '<div class="sub">' + esc(s.county ? DATA.counties[s.county] + ' County' : 'County not determined') +
+      (approx ? ' · approximate map point (ZIP or street level)' : '') + '</div>';
+  }
+
   function popupHtml(s) {
     var img = s.aerial ? '<img src="/' + esc(s.aerial) + '" width="600" height="400" alt="Aerial view centred on ' + esc(s.name) + ', ' + esc(s.address) + '" loading="lazy">' : '';
     if (isGrants()) {
-      return '<h3>' + esc(s.name) + '</h3><div>' + esc(s.address) + ', ' + esc(s.city) + ', AZ ' + esc(s.zip) + '</div>' +
+      return '<h3>' + esc(s.name) + '</h3><div>' + esc(s.address) + ', ' + esc(s.city) + ', AZ ' + esc(s.zip) + '</div>' + placeNote(s) +
         '<div>' + esc(s.specialty) + (s.uei ? ' · UEI ' + esc(s.uei) : '') + '</div>' + img +
         '<dl><dt>Award amount</dt><dd>' + money(s.payment) + '</dd>' +
         '<dt>Awards</dt><dd>' + int(s.awards) + '</dd>' +
@@ -210,7 +235,7 @@
         '<dt>$ / sq ft</dt><dd>' + dec(s.dollars_per_sqft, 2) + '</dd></dl>' +
         '<div><strong>Largest award descriptions</strong></div>' + itemList(s);
     }
-    return '<h3>' + esc(s.name) + '</h3><div>' + esc(s.address) + ', ' + esc(s.city) + ', AZ ' + esc(s.zip) + '</div>' +
+    return '<h3>' + esc(s.name) + '</h3><div>' + esc(s.address) + ', ' + esc(s.city) + ', AZ ' + esc(s.zip) + '</div>' + placeNote(s) +
       '<div>' + esc(s.specialty) + ' · NPI ' + esc(s.npi) + '</div>' + img +
       '<dl><dt>2024 Medicare $</dt><dd>' + money(s.payment) + '</dd>' +
       '<dt>Beneficiaries</dt><dd>' + int(s.beneficiaries) + '</dd>' +
@@ -230,7 +255,7 @@
       var c = L.circleMarker([s.lat, s.lon], {
         radius: radius(s), color: '#1d1812', weight: s.outlier ? 2.5 : 1, fillColor: color(s), fillOpacity: 0.85
       });
-      c.bindPopup(popupHtml(s), { maxWidth: 340, minWidth: 260 });
+      c.bindPopup(function () { return popupHtml(s); }, { maxWidth: 340, minWidth: 240 });
       c.bindTooltip(s.name + ' — ' + money(s.payment) + (s.dollars_per_sqft != null ? ' · ' + dec(s.dollars_per_sqft, 1) + '/sq ft' : ''));
       c.addTo(layer);
       n++;
@@ -239,12 +264,15 @@
     document.getElementById('map-status').textContent = n + ' ' + noun + ' plotted' + (!isGrants() && scope === 'focus' ? ' (physical DME/supply focus).' : '.') + ' Darker outlines mark the outlier cards below.';
     var pts = [];
     layer.eachLayer(function (ly) { if (ly.getLatLng) pts.push(ly.getLatLng()); });
-    if (pts.length && map) map.fitBounds(L.latLngBounds(pts).pad(0.05));
+    if (!map) return;
+    // All Arizona opens on the state outline; a county opens on its own records.
+    if (!county || !pts.length) map.fitBounds([[31.33, -114.82], [37.0, -109.04]]);
+    else map.fitBounds(L.latLngBounds(pts).pad(0.1), { maxZoom: 13 });
   }
 
   function initMap() {
     if (map) { drawMap(); return; }
-    map = L.map('map', { scrollWheelZoom: false }).setView([33.55, -112.05], 10);
+    map = L.map('map', { scrollWheelZoom: false, preferCanvas: true }).setView([34.2, -111.7], 6);
     var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
     });
@@ -289,7 +317,7 @@
       var ident = isGrants() ? (s.uei ? 'UEI ' + s.uei : '') : (esc(s.specialty) + ' · NPI ' + esc(s.npi));
       if (isGrants()) ident = esc(s.specialty) + (s.uei ? ' · UEI ' + esc(s.uei) : '');
       return '<article class="card">' +
-        '<figure>' + (src ? '<img src="' + esc(src) + '" width="600" height="400" loading="lazy" alt="Aerial view centred on the listed address of ' + esc(s.name) + ' at ' + esc(s.address) + ', ' + esc(s.city) + '">' : '') + '<span class="ring" aria-hidden="true"></span><figcaption>USGS National Map imagery · red ring marks the geocoded address</figcaption></figure>' +
+        (src ? '<figure><img src="' + esc(src) + '" width="600" height="400" loading="lazy" alt="Aerial view centred on the listed address of ' + esc(s.name) + ' at ' + esc(s.address) + ', ' + esc(s.city) + '"><span class="ring" aria-hidden="true"></span><figcaption>USGS National Map imagery · red ring marks the geocoded address</figcaption></figure>' : '<p class="note">No aerial image: this address resolves only to a ZIP code or street.</p>') +
         '<div class="body"><div class="tag">' + esc(tag) + '</div>' +
         '<h3>' + esc(s.name) + '</h3>' +
         '<p class="addr">' + esc(s.address) + ', ' + esc(s.city) + ', AZ ' + esc(s.zip) + '<br>' + ident + '</p>' +
@@ -297,7 +325,7 @@
         (s.context ? '<p class="ctx">' + esc(s.context) + '</p>' : '') +
         '</div></article>';
     }).join('');
-    document.getElementById('cards').innerHTML = html;
+    document.getElementById('cards').innerHTML = html || '<p>No record in ' + esc(areaName()) + ' meets the outlier card rules.</p>';
   }
 
   function fillClusterSelect() {
@@ -463,8 +491,9 @@
     fillCities();
     applyFilters();
     document.getElementById('dataset-status').textContent = isGrants()
-      ? 'Showing federal assistance awards to Maricopa County recipients, FY2024–FY2025.'
-      : 'Showing 2024 Medicare DMEPOS suppliers in Maricopa County.';
+      ? 'Showing federal assistance awards to recipients in ' + areaName() + ', FY2024–FY2025.'
+      : 'Showing 2024 Medicare DMEPOS suppliers in ' + areaName() + '.';
+    document.getElementById('overview-h').textContent = areaName() + ' at a glance';
     document.querySelectorAll('.switcher button[data-dataset]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-dataset') === kind));
     });
@@ -479,17 +508,85 @@
     }).then(function (d) { cache[which] = d; return d; });
   }
 
+  function areaName() { return county ? DATA.counties[county] + ' County' : 'Arizona'; }
+
+  function syncUrl() {
+    if (!history.replaceState) return;
+    var q = [];
+    if (kind === 'grants') q.push('dataset=grants');
+    if (county) q.push('county=' + county);
+    history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash);
+  }
+
+  // The part of a statewide file that belongs to the chosen county, with its own totals.
+  function view(full) {
+    var rows = county ? full.suppliers.filter(function (s) { return s.county === county; }) : full.suppliers;
+    var clusters = {};
+    Object.keys(full.clusters).forEach(function (k) {
+      clusters[k] = full.clusters[k].filter(function (c) { return !county || c.counties.indexOf(county) !== -1; });
+    });
+    var sum = function (list) { return Math.round(list.reduce(function (t, s) { return t + (s.payment || 0); }, 0) * 100) / 100; };
+    var num = function (f) { return rows.filter(f).length; };
+    var distinct = function (k) { return (clusters[k] || []).filter(function (c) { return c.relation === 'distinct_orgs'; }).length; };
+    var all = full.summary;
+    var m = {
+      payment: sum(rows),
+      building_within: num(function (s) { return s.building_match === 'within'; }),
+      building_nearest_5m: num(function (s) { return s.building_match === 'nearest_5m'; }),
+      building_unmatched: num(function (s) { return s.building_match === 'unmatched'; }),
+      mapped: num(function (s) { return s.lat != null; }),
+      shared_address_clusters: (clusters.address || []).length,
+      shared_address_clusters_distinct_orgs: distinct('address')
+    };
+    m.building_matched = m.building_within + m.building_nearest_5m;
+    if (full.id === 'usaspending-grants') {
+      var ex = county ? (all.excluded_by_county[county] || [0, 0]) : [all.excluded_awards, all.excluded_amount];
+      m.recipients = rows.length;
+      m.award_rows = county ? (all.award_rows_by_county[county] || 0) : all.award_rows;
+      m.excluded_awards = ex[0];
+      m.excluded_amount = ex[1];
+      m.shared_uei_clusters = (clusters.uei || []).length;
+    } else {
+      var focus = rows.filter(function (s) { return s.is_facility_type; });
+      m.suppliers = rows.length;
+      m.az_suppliers = all.az_suppliers;
+      m.az_payment = all.az_payment;
+      m.focus_suppliers = focus.length;
+      m.focus_payment = sum(focus);
+      m.oig_excluded = num(function (s) { return s.oig_excluded; });
+      m.beneficiaries_suppressed = num(function (s) { return s.beneficiaries == null; });
+      m.shared_phone_clusters = (clusters.phone || []).length;
+      m.shared_phone_clusters_distinct_orgs = distinct('phone');
+      m.shared_fax_clusters = (clusters.fax || []).length;
+      m.shared_fax_clusters_distinct_orgs = distinct('fax');
+      m.shared_building_street_clusters = (clusters.building_street || []).length;
+    }
+    return { id: full.id, counties: full.counties, suppliers: rows, clusters: clusters,
+      outliers: full.outliers[county || 'all'] || [], summary: m };
+  }
+
+  function fillCounties(full) {
+    var sel = document.getElementById('f-county');
+    var n = {};
+    full.suppliers.forEach(function (s) { n[s.county] = (n[s.county] || 0) + 1; });
+    sel.innerHTML = '<option value="">All Arizona (' + int(full.suppliers.length) + ')</option>' +
+      Object.keys(full.counties).sort().map(function (c) {
+        return '<option value="' + c + '">' + esc(full.counties[c]) + ' (' + int(n[c] || 0) + ')</option>';
+      }).join('');
+    sel.value = county;
+  }
+
   function setDataset(which, push) {
     if (which !== 'grants') which = 'medicare';
     kind = which;
     window.__publicDollarsReady = false;
     load(which).then(function (d) {
-      DATA = d;
+      if (county && !d.counties[county]) county = '';
+      fillCounties(d);
+      FULL = d;
+      DATA = view(d);
       paint();
-      if (push && history.replaceState) {
-        var url = location.pathname + (which === 'grants' ? '?dataset=grants' : '');
-        history.replaceState(null, '', url);
-      }
+      if (push) syncUrl();
     }).catch(function (e) {
       document.getElementById('kpis').innerHTML = '<div><dt>Data failed to load</dt><dd>' + esc(e.message) + '</dd></div>';
       console.error(e);
@@ -499,6 +596,11 @@
   function start() {
     bindOnce();
     var params = new URLSearchParams(location.search);
+    county = params.get('county') || '';
+    document.getElementById('f-county').addEventListener('change', function (e) {
+      county = e.target.value;
+      setDataset(kind, true);
+    });
     var initial = params.get('dataset') === 'grants' || location.hash === '#grants' ? 'grants' : 'medicare';
     setDataset(initial, false);
   }
